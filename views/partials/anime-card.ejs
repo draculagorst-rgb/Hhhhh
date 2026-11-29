@@ -1,0 +1,15 @@
+<a class="card" href="/anime/<%= a.id %>">
+  <div class="card-img">
+    <img src="<%= a.cover || '/no-cover.svg' %>" alt="<%= a.title %>" loading="lazy" referrerpolicy="no-referrer">
+    <% if (a.isNew) { %><span class="badge new">NOUVEAU</span><% } %>
+    <% if (rank) { %><span class="rank-num"><%= rank %></span><% } %>
+  </div>
+  <div class="card-body">
+    <h3><%= a.title %></h3>
+    <p class="meta">
+      <span title="Note">⭐ <%= a.avg_score || '–' %></span>
+      <span title="Personnes qui ont regardé">👁 <%= fmt(a.views) %></span>
+      <span><%= a.ep_count %> ép.</span>
+    </p>
+  </div>
+</a>

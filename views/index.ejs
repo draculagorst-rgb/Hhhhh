@@ -1,31 +1,66 @@
 <%- include('partials/header', { title: 'Accueil' }) %>
 
-<form class="search" method="GET" action="/">
-  <input type="text" name="q" placeholder="Rechercher un anime..." value="<%= q %>">
-  <select name="genre">
-    <option value="">Tous les genres</option>
-    <% genres.forEach(g => { %>
-      <option value="<%= g %>" <%= g === genre ? 'selected' : '' %>><%= g %></option>
-    <% }) %>
-  </select>
-  <button class="btn">Filtrer</button>
-</form>
-
-<% if (!animes.length) { %>
-  <p class="muted">Aucun anime trouvé.</p>
+<% if (hero) { %>
+<section class="hero">
+  <img class="hero-bg" src="<%= hero.cover || '/no-cover.svg' %>" alt="" referrerpolicy="no-referrer">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <span class="hero-tag">🆕 Dernier ajout</span>
+    <h1><%= hero.title %></h1>
+    <p class="hero-meta">
+      ⭐ <%= hero.avg_score || '–' %>/5 · 👁 <%= fmt(hero.views) %> vue<%= hero.views > 1 ? 's' : '' %> · <%= hero.ep_count %> épisode<%= hero.ep_count > 1 ? 's' : '' %><%= hero.year ? ' · ' + hero.year : '' %><%= hero.genres ? ' · ' + hero.genres : '' %>
+    </p>
+    <% if (hero.synopsis) { %><p class="hero-syn"><%= hero.synopsis %></p><% } %>
+    <div class="btn-row"><a class="btn" href="/anime/<%= hero.id %>">▶ Regarder</a></div>
+  </div>
+  <img class="hero-poster" src="<%= hero.cover || '/no-cover.svg' %>" alt="<%= hero.title %>" referrerpolicy="no-referrer">
+</section>
 <% } %>
 
-<div class="grid">
-  <% animes.forEach(a => { %>
-    <a class="card" href="/anime/<%= a.id %>">
-      <img src="<%= a.cover || '/no-cover.svg' %>" alt="<%= a.title %>" loading="lazy" referrerpolicy="no-referrer">
-      <div class="card-body">
-        <h3><%= a.title %></h3>
-        <p class="muted small"><%= a.genres %></p>
-        <p class="small">⭐ <%= a.avg_score || '–' %> <span class="muted">(<%= a.votes %>)</span></p>
-      </div>
-    </a>
+<form class="search" method="GET" action="/">
+  <input type="text" name="q" placeholder="Rechercher un anime..." value="<%= q %>">
+  <input type="hidden" name="genre" value="<%= genre %>">
+  <button class="btn">Rechercher</button>
+</form>
+
+<nav class="chips" aria-label="Genres">
+  <a class="chip <%= !genre ? 'active' : '' %>" href="/">Tout</a>
+  <% genres.forEach(g => { %>
+    <a class="chip <%= g.toLowerCase() === genre.toLowerCase() ? 'active' : '' %>" href="/?genre=<%= encodeURIComponent(g) %>"><%= g %></a>
   <% }) %>
-</div>
+</nav>
+
+<% if (hasFilter) { %>
+  <h2>Résultats<%= genre ? ' · ' + genre : '' %><%= q ? ' · « ' + q + ' »' : '' %> <span class="muted small">(<%= results.length %>)</span></h2>
+  <% if (!results.length) { %><p class="muted">Aucun anime trouvé.</p><% } %>
+  <div class="grid">
+    <% results.forEach(a => { %><%- include('partials/anime-card', { a, rank: 0 }) %><% }) %>
+  </div>
+<% } else { %>
+  <% if (!total) { %><p class="muted">Aucun anime pour le moment.</p><% } %>
+  <% rows.forEach(r => { %>
+    <section class="row-section">
+      <div class="row-head">
+        <h2><span class="row-icon"><%= r.icon %></span> <%= r.title %></h2>
+        <div class="row-arrows">
+          <button type="button" class="arrow prev" aria-label="Précédent">‹</button>
+          <button type="button" class="arrow next" aria-label="Suivant">›</button>
+        </div>
+      </div>
+      <div class="row-track">
+        <% r.items.forEach((a, i) => { %><%- include('partials/anime-card', { a, rank: r.rank ? i + 1 : 0 }) %><% }) %>
+      </div>
+    </section>
+  <% }) %>
+<% } %>
+
+<script>
+  document.querySelectorAll('.row-section').forEach(function (sec) {
+    var track = sec.querySelector('.row-track');
+    var go = function (dir) { track.scrollBy({ left: dir * track.clientWidth * 0.85, behavior: 'smooth' }); };
+    sec.querySelector('.arrow.prev').addEventListener('click', function () { go(-1); });
+    sec.querySelector('.arrow.next').addEventListener('click', function () { go(1); });
+  });
+</script>
 
 <%- include('partials/footer') %>

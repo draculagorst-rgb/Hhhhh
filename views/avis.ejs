@@ -1,0 +1,22 @@
+<%- include('partials/header', { title: 'Ton avis - ' + anime.title }) %>
+
+<section class="avis-page review-card">
+  <div class="avis-head">
+    <img src="<%= anime.cover || '/no-cover.svg' %>" alt="<%= anime.title %>" referrerpolicy="no-referrer">
+    <div>
+      <h1>Ton avis sur<br><%= anime.title %></h1>
+      <p class="muted small">Une seule fois par anime, et la suite est débloquée 🔓</p>
+    </div>
+  </div>
+
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+  <form method="POST" action="/anime/<%= anime.id %>/avis" class="review-form">
+    <input type="hidden" name="next" value="<%= next %>">
+    <%- include('partials/stars-input') %>
+    <textarea name="content" maxlength="1000" placeholder="Ton avis en quelques mots (optionnel)"></textarea>
+    <button class="btn">Valider mon avis et continuer</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

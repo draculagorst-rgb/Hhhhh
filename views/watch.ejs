@@ -22,7 +22,26 @@
   <% } %>
 </div>
 
-<p class="muted small">Source : <%= v.source %></p>
+<div class="pill-row">
+  <span class="pill">👁 <strong><%= fmt(epViews) %></strong> vue<%= epViews > 1 ? 's' : '' %> sur cet épisode</span>
+  <span class="pill">🔥 <strong><%= fmt(animeViews) %></strong> personne<%= animeViews > 1 ? 's' : '' %> sur l'anime</span>
+  <span class="pill muted">Source : <%= v.source %></span>
+</div>
+
+<% if (!rated) { %>
+  <section class="review-card">
+    <h2>⭐ Ton avis compte !</h2>
+    <p class="muted">Donne ton avis sur <strong><%= anime.title %></strong> pour débloquer la suite. Pas d'avis, pas de suite 😉</p>
+    <form method="POST" action="/anime/<%= anime.id %>/avis" class="review-form">
+      <input type="hidden" name="next" value="<%= nextEp ? '/watch/' + nextEp.id : '/anime/' + anime.id %>">
+      <%- include('partials/stars-input') %>
+      <textarea name="content" maxlength="1000" placeholder="Ton avis en quelques mots (optionnel)"></textarea>
+      <button class="btn"><%= nextEp ? 'Valider et passer à la suite ▶' : 'Valider mon avis' %></button>
+    </form>
+  </section>
+<% } else if (nextEp) { %>
+  <p class="btn-row"><a class="btn" href="/watch/<%= nextEp.id %>">Épisode suivant ▶</a></p>
+<% } %>
 
 <p class="btn-row">
   <% if (v.download) { %>
@@ -40,7 +59,11 @@
 <h2>Autres épisodes</h2>
 <div class="episodes">
   <% episodes.forEach(e => { %>
-    <a class="ep <%= e.id === episode.id ? 'active' : '' %>" href="/watch/<%= e.id %>">Ép. <%= e.number %></a>
+    <% if (!rated && e.id !== episode.id) { %>
+      <a class="ep locked" href="/anime/<%= anime.id %>/avis?next=<%= encodeURIComponent('/watch/' + e.id) %>">🔒 Ép. <%= e.number %></a>
+    <% } else { %>
+      <a class="ep <%= e.id === episode.id ? 'active' : '' %>" href="/watch/<%= e.id %>">Ép. <%= e.number %></a>
+    <% } %>
   <% }) %>
 </div>
 

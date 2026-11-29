@@ -7,7 +7,8 @@
       action="<%= anime && anime.id ? '/admin/anime/' + anime.id : '/admin/anime' %>" class="auth-form wide">
   <input name="title" placeholder="Titre" value="<%= anime && anime.title ? anime.title : '' %>" required>
   <textarea name="synopsis" placeholder="Synopsis" rows="5"><%= anime && anime.synopsis ? anime.synopsis : '' %></textarea>
-  <input name="genres" placeholder="Genres séparés par des virgules (Action, Shonen, Aventure)" value="<%= anime && anime.genres ? anime.genres : '' %>">
+  <input name="genres" placeholder="Thèmes séparés par des virgules (Combat, Magie, Isekai)" value="<%= anime && anime.genres ? anime.genres : '' %>">
+  <p class="muted small">Chaque thème crée une rangée sur l'accueil : les animes avec le même thème (ex. Combat, Magie, Isekai) sont regroupés ensemble.</p>
   <input type="number" name="year" placeholder="Année" value="<%= anime && anime.year ? anime.year : '' %>">
   <select name="status">
     <% ['En cours', 'Terminé'].forEach(s => { %>

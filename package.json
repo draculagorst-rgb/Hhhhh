@@ -1,7 +1,7 @@
 {
-  "name": "otaku-family",
+  "name": "anime-zen",
   "version": "1.0.0",
-  "description": "Otaku FAMILY - Powered by Mr Dracula Dev",
+  "description": "ANIME ZEN の 世界 - Créé par Mr Dracula Dev / Mrs Lord Yuki Dev",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "engines": { "node": "22.x" },

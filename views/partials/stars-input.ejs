@@ -1,0 +1,6 @@
+<div class="stars" role="radiogroup" aria-label="Ta note">
+  <% for (let i = 5; i >= 1; i--) { %>
+    <input type="radio" name="score" id="star<%= i %>" value="<%= i %>" required>
+    <label for="star<%= i %>" title="<%= i %> / 5">★</label>
+  <% } %>
+</div>
